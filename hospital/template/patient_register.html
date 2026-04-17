@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+  }
+  .register-card {
+    border-radius: 20px;
+  }
+  .form-control, .form-select {
+    border-radius: 10px;
+  }
+  .btn {
+    border-radius: 10px;
+  }
+</style>
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card register-card shadow-lg p-4" style="width: 100%; max-width: 480px;">
+    
+    <!-- Title -->
+    <div class="text-center mb-3">
+      <h3 class="fw-bold">Create Account</h3>
+      <p class="text-muted small">Fill in your details to register</p>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username</label>
+        <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Phone</label>
+        <input type="text" name="phone" class="form-control" placeholder="Enter phone number">
+      </div>
+
+      <!-- Age + Gender (side by side) -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Age</label>
+          <input type="number" name="age" class="form-control" placeholder="Age">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">Gender</label>
+          <select name="gender" class="form-select">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Address</label>
+        <textarea name="address" class="form-control" rows="2" placeholder="Enter address"></textarea>
+      </div>
+
+      <!-- Register Button -->
+      <div class="d-grid mb-3">
+        <button type="submit" class="btn btn-success btn-lg fw-semibold">
+          Register
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="text-center mb-2">
+      <hr>
+      <small class="text-muted">OR</small>
+    </div>
+
+    <!-- Login -->
+    <div class="d-grid">
+      <a href="{% url 'user_login' %}" class="btn btn-outline-dark">
+        Already have an account? Login
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

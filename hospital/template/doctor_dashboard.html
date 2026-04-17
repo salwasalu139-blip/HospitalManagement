@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
+            <h4 class="text-center">Doctor</h4>
+            <hr>
+
+            <a href="" class="d-block text-white mb-2">🏠 Dashboard</a>
+            <a href="#" class="d-block text-white mb-2">👨‍⚕️ Patients</a>
+            <a href="#" class="d-block text-white mb-2">💊 Prescription</a>
+            <a href="{% url 'profile' %}" class="d-block text-white mb-2">👤 Profile</a>
+
+            <hr>
+            <a href="{% url 'user_logout' %}" class="text-danger">🚪 Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+
+            <h3 class="mb-4">Dashboard</h3>
+
+            <!-- Top Cards -->
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-3">
+                        <h5>Today's Appointments</h5>
+                        <h3>{{ today_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm p-3">
+                        <h5>Upcoming Appointments</h5>
+                        <h3>{{ upcoming_count }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Today's Appointments -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    Today's Appointments
+                </div>
+
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Patient</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+
+                        {% for appt in today_appointments %}
+                        <tr>
+                            <td>{{ appt.patient.name }}</td>
+                            <td>{{ appt.time }}</td>
+                            <td>
+                                <span class="badge bg-warning">{{ appt.status }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">No appointments today</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    Upcoming Appointments
+                </div>
+
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                        </tr>
+
+                        {% for appt in upcoming_appointments %}
+                        <tr>
+                            <td>{{ appt.patient.name }}</td>
+                            <td>{{ appt.date }}</td>
+                            <td>{{ appt.time }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3">No upcoming appointments</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

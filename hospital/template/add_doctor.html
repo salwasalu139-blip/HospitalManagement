@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+  .card {
+    border-radius: 18px;
+  }
+  .form-control, .form-select {
+    border-radius: 10px;
+  }
+  .input-group-text {
+    border-radius: 10px 0 0 10px;
+  }
+  .form-control:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
+  }
+</style>
+
+<div class="container mt-5">
+
+  <div class="card shadow-lg p-4" style="max-width: 600px; margin:auto;">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Add Doctor</h3>
+      <p class="text-muted mb-0">Enter doctor details below</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Name</label>
+        {{ form.name }}
+      </div>
+
+      <!-- Department -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Department</label>
+        {{ form.department }}
+      </div>
+
+      <!-- Specialization -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Specialization</label>
+        {{ form.specialization }}
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Phone</label>
+        {{ form.phone }}
+      </div>
+
+      <!-- Experience -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Experience (Years)</label>
+        {{ form.experience }}
+      </div>
+
+      <!-- Image -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Profile Image</label>
+        {{ form.image }}
+      </div>
+
+      <!-- Submit -->
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-success btn-lg">
+          💾 Save Doctor
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

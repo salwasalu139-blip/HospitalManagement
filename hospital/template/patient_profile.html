@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+  .profile-card {
+    border-radius: 15px;
+  }
+  .profile-header {
+    background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 30px;
+    text-align: center;
+  }
+  .profile-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    color: #0d6efd;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="container mt-5">
+
+  <div class="card shadow profile-card">
+
+    <!-- Header -->
+    <div class="profile-header">
+      <div class="profile-img">
+        👤
+      </div>
+      <h4 class="mb-0">{{ request.user.username }}</h4>
+      <small>Patient</small>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body p-4">
+
+      <div class="row">
+
+        <!-- Left Column -->
+        <div class="col-md-6 mb-3">
+          <label class="fw-semibold text-muted">Username</label>
+          <div class="form-control">{{ request.user.username }}</div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="fw-semibold text-muted">Phone</label>
+          <div class="form-control">{{ patient.phone }}</div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="fw-semibold text-muted">Age</label>
+          <div class="form-control">{{ patient.age }}</div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="fw-semibold text-muted">Gender</label>
+          <div class="form-control">{{ patient.gender }}</div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+          <label class="fw-semibold text-muted">Address</label>
+          <div class="form-control">{{ patient.address }}</div>
+        </div>
+
+      </div>
+
+      <!-- Buttons -->
+      <div class="text-center mt-4">
+        <a href="#" class="btn btn-primary px-4">Edit Profile</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

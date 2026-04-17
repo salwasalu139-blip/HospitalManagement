@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+  .sidebar {
+    height: 100vh;
+    background: #2c3e50;
+    color: white;
+  }
+  .sidebar a {
+    color: white;
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .sidebar a:hover {
+    background: #34495e;
+  }
+  .card {
+    border-radius: 15px;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-md-2 sidebar p-3">
+      <h4 class="text-center mb-4">Patient</h4>
+      <a href="#">🏠 Dashboard</a>
+      <a href="{% url 'patient_profile' %}">👤 Profile</a>
+      <a href="{% url 'patient_appointments' %}">📅 Appointment</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10 p-4">
+
+      <!-- Welcome -->
+      <h3 class="mb-4">Welcome {{ request.user.username }}</h3>
+
+      <!-- Cards -->
+      <div class="row mb-4">
+
+        <div class="col-md-4">
+          <div class="card shadow p-3 text-center">
+            <h6>Total Appointments</h6>
+            <h3>5</h3>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow p-3 text-center">
+            <h6>Upcoming Appointments</h6>
+            <h3>2</h3>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card shadow p-3 text-center">
+            <h6>Doctors Consulted</h6>
+            <h3>3</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Appointments Table -->
+      <div class="card shadow p-3">
+        <h5 class="mb-3">Recent Appointments</h5>
+
+        <table class="table table-hover">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Dr. Kumar</td>
+              <td>10 Apr 2026</td>
+              <td><span class="badge bg-success">Completed</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Dr. Meera</td>
+              <td>12 Apr 2026</td>
+              <td><span class="badge bg-warning">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

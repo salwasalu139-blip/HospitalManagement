@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h3 class="mb-4">Doctor Profile</h3>
+
+    <div class="card shadow p-4">
+        <div class="row">
+
+            <!-- Left Section (Image + Name) -->
+            <div class="col-md-4 text-center">
+
+                {% if doctor.image %}
+                    <img src="{{ doctor.image.url }}"
+                         class="img-fluid rounded-circle mb-3"
+                         width="130" height="130">
+                {% else %}
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                         class="img-fluid rounded-circle mb-3"
+                         width="130">
+                {% endif %}
+
+                <h5>{{ doctor.name }}</h5>
+                <p class="text-muted">{{ doctor.specialization }}</p>
+
+            </div>
+
+            <!-- Right Section (Details) -->
+            <div class="col-md-8">
+
+                <table class="table table-borderless">
+
+                    <tr>
+                        <th>Username:</th>
+                        <td>{{ doctor.user.username }}</td>
+                    </tr>
+
+                    
+
+                    <tr>
+                        <th>Department:</th>
+                        <td>{{ doctor.department }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Specialization:</th>
+                        <td>{{ doctor.specialization }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Phone:</th>
+                        <td>{{ doctor.phone }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Experience:</th>
+                        <td>{{ doctor.experience }} Years</td>
+                    </tr>
+
+                </table>
+
+                <a href="#" class="btn btn-primary">Edit Profile</a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
