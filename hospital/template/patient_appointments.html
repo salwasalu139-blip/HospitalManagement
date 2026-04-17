@@ -2,7 +2,9 @@
 {% block content %}
 
 <div class="container mt-4">
-
+<a href="{% url 'book_appointment' %}" class="btn btn-primary">
+    Book Appointment
+</a>
   <h3 class="mb-4">My Appointments</h3>
 
   <div class="card shadow p-3">
@@ -22,7 +24,7 @@
         {% for app in appointments %}
         <tr>
           <td>{{ forloop.counter }}</td>
-          <td>{{ app.doctor.user.username }}</td>
+          <td>{{ app.doctor.name }}</td>
           <td>{{ app.date }}</td>
           <td>{{ app.time }}</td>
           <td>
@@ -34,10 +36,6 @@
               <span class="badge bg-danger">Rejected</span>
             {% endif %}
           </td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="5" class="text-center">No appointments found</td>
         </tr>
         {% endfor %}
       </tbody>

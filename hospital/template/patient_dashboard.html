@@ -34,6 +34,7 @@
       <a href="#">🏠 Dashboard</a>
       <a href="{% url 'patient_profile' %}">👤 Profile</a>
       <a href="{% url 'patient_appointments' %}">📅 Appointment</a>
+      <a href="{% url 'user_logout' %}">🚪 Logout</a>
     </div>
 
     <!-- Main Content -->
@@ -48,21 +49,21 @@
         <div class="col-md-4">
           <div class="card shadow p-3 text-center">
             <h6>Total Appointments</h6>
-            <h3>5</h3>
+            <h3>{{ total_appointments }}</h3>
           </div>
         </div>
 
         <div class="col-md-4">
           <div class="card shadow p-3 text-center">
             <h6>Upcoming Appointments</h6>
-            <h3>2</h3>
+            <h3>{{ upcoming_appointments }}</h3>
           </div>
         </div>
 
         <div class="col-md-4">
           <div class="card shadow p-3 text-center">
             <h6>Doctors Consulted</h6>
-            <h3>3</h3>
+            <h3>{{ doctors_consulted }} </h3>
           </div>
         </div>
 
@@ -70,35 +71,43 @@
 
       <!-- Recent Appointments Table -->
       <div class="card shadow p-3">
-        <h5 class="mb-3">Recent Appointments</h5>
+  <h5 class="mb-3">Recent Appointments</h5>
 
-        <table class="table table-hover">
-          <thead class="table-dark">
-            <tr>
-              <th>#</th>
-              <th>Doctor</th>
-              <th>Date</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Dr. Kumar</td>
-              <td>10 Apr 2026</td>
-              <td><span class="badge bg-success">Completed</span></td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Dr. Meera</td>
-              <td>12 Apr 2026</td>
-              <td><span class="badge bg-warning">Pending</span></td>
-            </tr>
-          </tbody>
-        </table>
+  <table class="table table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
 
-      </div>
+      {% for appointment in recent_appointments %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>Dr. {{ appointment.doctor.name }}</td>
+        <td>{{ appointment.date }}</td>
+        <td>
+          {% if appointment.status == 'confirmed' %}
+            <span class="badge bg-success">Confirmed</span>
+          {% elif appointment.status == 'pending' %}
+            <span class="badge bg-warning">Pending</span>
+          {% else %}
+            <span class="badge bg-danger">Rejected</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="text-center">No appointments found</td>
+      </tr>
+      {% endfor %}
 
+    </tbody>
+  </table>
+</div>
     </div>
 
   </div>

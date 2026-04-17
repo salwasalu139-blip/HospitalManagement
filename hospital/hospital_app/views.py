@@ -8,6 +8,7 @@ import random
 import string
 from django.contrib import messages 
 from django.contrib.auth.decorators import login_required
+from django.utils.timezone import now
 
 
 
@@ -47,7 +48,34 @@ def doctor_dashboard(request):
 
 @login_required
 def patient_dashboard(request):
-    return render(request, 'patient_dashboard.html')
+    patient = Patient.objects.get(user=request.user)
+
+    # Total appointments
+    total_appointments = Appointment.objects.filter(patient=patient).count()
+
+    # Upcoming appointments (date >= today)
+    upcoming_appointments = Appointment.objects.filter(
+        patient=patient,
+        date__gte=now().date()
+    ).count()
+
+    # Doctors consulted (unique doctors)
+    doctors_consulted = Appointment.objects.filter(
+        patient=patient
+    ).values('doctor').distinct().count()
+    recent_appointments = Appointment.objects.filter(
+        patient=patient
+    ).order_by('-date', '-time')[:5]
+
+    context = {
+        'total_appointments': total_appointments,
+        'upcoming_appointments': upcoming_appointments,
+        'doctors_consulted': doctors_consulted,
+        'recent_appointments': recent_appointments,
+    }
+
+
+    return render(request, 'patient_dashboard.html', context)
 
 
 
@@ -235,3 +263,33 @@ def profile(request):
     doctor = Doctor.objects.filter(user=request.user).first()
     print(doctor)
     return render(request, 'profile.html', {'doctor': doctor})
+
+@login_required
+def book_appointment(request):
+
+    doctors = Doctor.objects.all()
+
+    if request.method == "POST":
+        doctor_id = request.POST.get('doctor')
+        date = request.POST.get('date')
+        time = request.POST.get('time')
+
+        doctor = Doctor.objects.get(id=doctor_id)
+        patient = Patient.objects.get(user=request.user)
+
+        # Check already booked (because of unique_together)
+        if Appointment.objects.filter(doctor=doctor, date=date, time=time).exists():
+            messages.error(request, "This slot is already booked!")
+            return redirect('book_appointment')
+
+        Appointment.objects.create(
+            patient=patient,
+            doctor=doctor,
+            date=date,
+            time=time
+        )
+
+        messages.success(request, "Appointment booked successfully!")
+        return redirect('patient_appointments')
+
+    return render(request, 'book_appointment.html', {'doctors': doctors})

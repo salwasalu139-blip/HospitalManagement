@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+
+<form method="POST" class="card p-4 shadow-sm">
+        {% csrf_token %}
+
+        <!-- Select Doctor -->
+        <div class="mb-3">
+            <label>Select Doctor</label>
+            <select name="doctor" class="form-control" required>
+                <option value="">-- Choose Doctor --</option>
+                {% for doc in doctors %}
+                    <option value="{{ doc.id }}">
+                        {{ doc.name }} ({{ doc.specialization }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Date -->
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" name="date" class="form-control" required>
+        </div>
+
+        <!-- Time -->
+        <div class="mb-3">
+            <label>Time</label>
+            <input type="time" name="time" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Confirm Appointment
+        </button>
+    </form>
+</div>
+
+{% endblock %}
